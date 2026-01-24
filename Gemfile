@@ -45,7 +45,7 @@ gem "thruster", require: false
 gem "image_processing", "~> 1.2"
 
 group :development do
-  gem "tailwindcss-rails", "~> 2.0"  # Ye v3 hi hai stable version
+  gem "tailwindcss-rails", "~> 4.4"  # Ye v3 hi hai stable version
 end
 
 group :development, :test do
