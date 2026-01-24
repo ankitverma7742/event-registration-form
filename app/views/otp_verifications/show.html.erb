@@ -1,0 +1,18 @@
+<div class="text-center mb-8">
+  <h2 class="text-2xl font-bold text-gray-800">Verify Mobile Number</h2>
+  <p class="text-gray-600 mt-2">
+    We sent a code to <span class="font-semibold text-blue-600"><%= @registration.phone_number %></span>
+  </p>
+</div>
+
+<%= form_with url: verify_otp_post_path(id: @registration.id), local: true, method: :post, class: "space-y-6" do |f| %>
+  <div class="space-y-2 text-center">
+    <%= f.label :otp_code, "Enter 6-Digit OTP", class: "block text-sm font-medium text-gray-700" %>
+    <%= f.text_field :otp_code, placeholder: "123456", maxlength: 6, required: true, autofocus: true, 
+        class: "text-center text-2xl tracking-widest w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none font-mono" %>
+  </div>
+
+  <div>
+    <%= f.submit "Confirm Registration", class: "w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg shadow-md transform transition hover:-translate-y-0.5 duration-200" %>
+  </div>
+<% end %>

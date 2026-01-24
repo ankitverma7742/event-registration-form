@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  email: MyString
+  phone_number: MyString
+  event_name: MyString
+  city: MyString
+  otp_digest: MyString
+  otp_sent_at: 2026-01-20 16:38:48
+  status: MyString
+
+two:
+  name: MyString
+  email: MyString
+  phone_number: MyString
+  event_name: MyString
+  city: MyString
+  otp_digest: MyString
+  otp_sent_at: 2026-01-20 16:38:48
+  status: MyString

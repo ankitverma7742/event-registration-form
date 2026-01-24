@@ -1,0 +1,42 @@
+<div class="text-center mb-8">
+  <h1 class="text-3xl font-bold text-gray-800">Register for Event</h1>
+  <p class="text-gray-500 mt-2">Join us for an amazing experience</p>
+</div>
+
+<%= form_with model: @registration, local: true, class: "space-y-6" do |f| %>
+  
+  <div class="space-y-2">
+    <%= f.label :name, "Full Name", class: "block text-sm font-medium text-gray-700" %>
+    <%= f.text_field :name, placeholder: "John Doe", class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition duration-200", required: true %>
+  </div>
+
+  <div class="space-y-2">
+    <%= f.label :email, "Email Address", class: "block text-sm font-medium text-gray-700" %>
+    <%= f.email_field :email, placeholder: "john@example.com", class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition duration-200", required: true %>
+  </div>
+
+  <div class="space-y-2">
+    <%= f.label :phone_number, "Mobile Number", class: "block text-sm font-medium text-gray-700" %>
+    <%= f.telephone_field :phone_number, placeholder: "+91 98765 43210", class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition duration-200", required: true %>
+    <p class="text-xs text-gray-500">Include country code.</p>
+  </div>
+
+  <div class="space-y-2">
+    <%= f.label :event_name, "Select Event", class: "block text-sm font-medium text-gray-700" %>
+    <%= f.select :event_name, 
+        ['Tech Conference 2024', 'Rails Workshop', 'Startup Meetup', 'Webinar: AI in Tech'], 
+        { prompt: "Choose an event" }, 
+        class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white",
+        required: true %>
+  </div>
+
+  <div class="space-y-2">
+    <%= f.label :city, "City", class: "block text-sm font-medium text-gray-700" %>
+    <%= f.text_field :city, placeholder: "New York", class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition duration-200", required: true %>
+  </div>
+
+  <div class="pt-4">
+    <%= f.submit "Register & Send OTP", class: "w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg shadow-md transform transition hover:-translate-y-0.5 duration-200" %>
+  </div>
+
+<% end %>
